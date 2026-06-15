@@ -5,7 +5,7 @@ import com.huanghaha.treehole.entity.User;
 import com.huanghaha.treehole.common.BusinessException;
 import com.huanghaha.treehole.mapper.UserMapper;
 import com.huanghaha.treehole.service.UserService;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -21,25 +21,17 @@ import java.time.LocalDateTime;
 @Slf4j
 public class UserServiceImpl implements UserService {
 
-    @Autowired
+    @Resource
     private UserMapper userMapper;
 
-    @Autowired
+    @Resource
     private ForbiddenWordUtil forbiddenWordUtil;
 
-    @Autowired
+    @Resource
     private PasswordEncoder passwordEncoder;
 
     @Override
     public void register(String username, String password) {
-        // 参数校验
-        if (username == null || username.trim().isEmpty()) {
-            throw new BusinessException("用户名不能为空");
-        }
-        if (password == null || password.length() < 6) {
-            throw new BusinessException("密码至少6位");
-        }
-
         // 敏感词检查
         forbiddenWordUtil.check(username);
 
@@ -62,11 +54,6 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User login(String username, String password) {
-        // 参数校验
-        if (username == null || username.trim().isEmpty() || password == null) {
-            throw new BusinessException("用户名或密码不能为空");
-        }
-
         // 依次校验：用户存在 → 密码正确 → 账号非待审核 → 账号非封禁
         User user = userMapper.findByUsername(username);
         if (user == null) {

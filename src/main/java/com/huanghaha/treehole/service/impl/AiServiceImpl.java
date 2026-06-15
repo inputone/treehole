@@ -11,7 +11,7 @@ import com.huanghaha.treehole.mapper.PostMapper;
 import com.huanghaha.treehole.service.AiService;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.annotation.Resource;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
@@ -41,13 +41,13 @@ public class AiServiceImpl implements AiService {
     @Value("${treehole.ai.model}")
     private String model;
 
-    @Autowired
+    @Resource
     private PostMapper postMapper;
 
-    @Autowired
+    @Resource
     private AiReplyMapper aiReplyMapper;
 
-    @Autowired
+    @Resource
     private RestTemplate restTemplate;
 
     /** JSON 解析器 */

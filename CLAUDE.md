@@ -86,7 +86,6 @@ src/main/resources/
 - 初始化脚本：`treehole.sql`
 - 六张表：`user`、`post`、`comment`、`post_like`、`post_favorite`、`ai_reply`
 - User.status: 0=待审核, 1=正常, 2=封禁, 99=管理员
-- 所有表均使用逻辑删除：`is_deleted`（0=未删除, 1=已删除）
 - 删除操作为 UPDATE is_deleted=1，查询均带 WHERE is_deleted=0 条件
 - Post 表含冗余计数字段 `like_count`、`favorite_count`、`comment_count`，点赞/收藏/评论时通过 SQL 原子更新（`GREATEST(count-1, 0)` 防负数）
 - post_like 和 post_favorite 均有 `uk_user_post` 唯一索引，防止同一用户重复点赞/收藏
@@ -126,7 +125,6 @@ src/main/resources/
 - 管理员权限判断：`user.getStatus() == 99`（AdminController 抽取为 getAdminFromSession 方法，AdminServiceImpl 抽取为 validateAdmin 方法）
 - 帖子分页使用 Redis 缓存，key 格式 `post:page:{page}:{size}`，TTL 5分钟（Redis 连接失败时自动降级为数据库查询，不影响业务）
 - 发布帖子后调用 `clearPageCache()` 清除分页缓存（Redis 不可用时静默跳过）
-- 敏感词列表配置在 `application.yml` 的 `treehole.forbidden-words` 中
 - 帖子内容上限 500 字，评论内容上限 200 字
 - 点赞/收藏采用 toggle 模式 + 原子 SQL（INSERT ... ON DUPLICATE KEY UPDATE），避免并发竞态导致重复点赞报错；前端 500ms 防抖防止快速点击
 
@@ -156,7 +154,7 @@ src/main/resources/
 
 ## 编码规范
 
-- 统一使用 `@Autowired`
+- 统一使用 `@Resource`
 - 统一返回 `Result<T>`，成功 code=200，失败 code=500
 - Controller 层只做参数获取和 Session 读取，校验逻辑统一在 Service 层
 - 业务异常通过 `throw new BusinessException()` 抛出，系统异常通过 RuntimeException 抛出

@@ -8,8 +8,7 @@ import com.huanghaha.treehole.service.PostService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
-import org.springframework.beans.factory.annotation.Autowired;
-
+import jakarta.annotation.Resource;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
@@ -42,13 +41,13 @@ public class PostServiceImpl implements PostService {
     /** 缓存 Key 前缀，格式：post:page:{page}:{size} */
     private static final String CACHE_KEY_PREFIX = "post:page:";
 
-    @Autowired
+    @Resource
     private PostMapper postMapper;
 
-    @Autowired
+    @Resource
     private ForbiddenWordUtil forbiddenWordUtil;
 
-    @Autowired
+    @Resource
     private RedisTemplate<String, Object> redisTemplate;
 
     @Override
