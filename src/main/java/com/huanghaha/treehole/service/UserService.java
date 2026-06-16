@@ -7,6 +7,7 @@ import com.huanghaha.treehole.entity.User;
  * 提供用户注册、登录功能
  */
 public interface UserService {
+
     /**
      * 用户注册，注册后状态为待审核（status=0）
      *

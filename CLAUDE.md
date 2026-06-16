@@ -9,10 +9,12 @@ TreeHole（树洞）是一个匿名社区后端系统，用户可以匿名发布
 - Java 17 + Spring Boot 4.0.3
 - MyBatis（原生，非 MyBatis-Plus）
 - MySQL 8.x (utf8mb4)
-- Spring Session + Redis（分布式会话）
+- Redis + Spring Session（分布式会话）
 - Spring Security Crypto（BCrypt 密码加密）
+- Spring AOP（日志切面）
 - Lombok
 - Jackson（JSR-310 时间模块）
+- sensitive-word（敏感词检测）
 
 ## 项目结构
 
@@ -21,8 +23,12 @@ src/main/java/com/huanghaha/treehole/
 ├── common/
 │   ├── Result.java              # 统一返回结果 (code/msg/data)
 │   └── BusinessException.java   # 自定义业务异常（code + message）
+├── annotation/
+│   └── LogAnno.java            # 自定义日志注解（标记需要记录日志的方法）
+├── aspect/
+│   └── LogAspect.java          # 日志切面（@Aspect，自动记录方法调用、参数、耗时、异常）
 ├── util/
-│   └── ForbiddenWordUtil.java   # 敏感词过滤工具（抛 BusinessException）
+│   └── ForbiddenWordUtil.java   # 敏感词过滤工具（sensitive-word DFA 算法）
 ├── enums/
 │   └── AiPrompt.java            # 提示词枚举（5种性格：安慰/吐槽/理性/鼓励/综合）
 ├── config/
@@ -268,6 +274,7 @@ HUMOR("humor", "幽默吐槽", "你是一个幽默的损友..."),
 18. ✅ Spring Session + Redis 序列化一致性：RedisConfig 和 RedisSessionConfig 统一使用 Jackson2JsonRedisSerializer，避免序列化不一致导致 Session 数据重启后读取失败
 19. ✅ User 实体 implements Serializable（Session 存储到 Redis 的必要条件，解决重启后浏览器刷新丢失登录状态的核心问题）
 20. ✅ 项目包结构重构：严格区分 common（通用基础设施）/ util（工具类）/ enums（枚举）/ handler（全局处理器），AiReply 实体归入 entity 包，AiPrompt 枚举归入 enums 包，消除 ai 和 exception 碎片化包
+21. ✅ AOP 日志切面：自定义 @LogAnno 注解 + LogAspect 切面，自动记录方法调用（类名、方法名、参数）、执行耗时、成功/失败状态，实现无侵入式日志记录
 
 ## 待优化方向（简历项目增强）
 

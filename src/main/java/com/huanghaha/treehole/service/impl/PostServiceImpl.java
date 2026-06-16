@@ -1,5 +1,6 @@
 package com.huanghaha.treehole.service.impl;
 
+import com.huanghaha.treehole.annotation.LogAnno;
 import com.huanghaha.treehole.util.ForbiddenWordUtil;
 import com.huanghaha.treehole.entity.Post;
 import com.huanghaha.treehole.common.BusinessException;
@@ -50,6 +51,7 @@ public class PostServiceImpl implements PostService {
     @Resource
     private RedisTemplate<String, Object> redisTemplate;
 
+    @LogAnno("发布帖子")
     @Override
     public void publish(Long userId, String content) {
         // 参数校验
@@ -72,7 +74,6 @@ public class PostServiceImpl implements PostService {
         post.setContent(content);
         post.setCreateTime(LocalDateTime.now());
 
-        log.info("发布帖子：用户ID={}", userId);
         postMapper.insert(post);
         clearPageCache();
     }
@@ -131,8 +132,9 @@ public class PostServiceImpl implements PostService {
         return result;
     }
 
+    @LogAnno("删除帖子")
     @Override
-    public void delete(Long postId, Long userId) {
+    public void delete(Long postId, Long userId, Integer status) {
         // 校验帖子存在性及删除权限
         if (postId == null || userId == null) {
             throw new BusinessException("帖子ID或用户ID不能为空");
@@ -142,11 +144,11 @@ public class PostServiceImpl implements PostService {
         if (post == null) {
             throw new BusinessException("帖子不存在");
         }
-        if (!post.getUserId().equals(userId)) {
+        // 非管理员只能删除自己的帖子
+        if (status != 99 && !post.getUserId().equals(userId)) {
             throw new BusinessException("无权限删除");
         }
 
-        log.info("删除帖子：帖子ID={}, 用户ID={}", postId, userId);
         postMapper.deleteById(postId);
         clearPageCache();
     }

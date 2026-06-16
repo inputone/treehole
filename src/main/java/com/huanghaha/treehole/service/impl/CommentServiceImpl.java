@@ -1,5 +1,6 @@
 package com.huanghaha.treehole.service.impl;
 
+import com.huanghaha.treehole.annotation.LogAnno;
 import com.huanghaha.treehole.util.ForbiddenWordUtil;
 import com.huanghaha.treehole.entity.Comment;
 import com.huanghaha.treehole.common.BusinessException;
@@ -34,6 +35,7 @@ public class CommentServiceImpl implements CommentService {
     @Resource
     private ForbiddenWordUtil forbiddenWordUtil;
 
+    @LogAnno("发布评论")
     @Override
     public void publish(Long userId, Long postId, String content) {
         // 参数校验
@@ -57,7 +59,6 @@ public class CommentServiceImpl implements CommentService {
         comment.setContent(content);
         comment.setCreateTime(LocalDateTime.now());
 
-        log.info("发布评论：用户ID={}, 帖子ID={}", userId, postId);
         commentMapper.insert(comment);
         postMapper.incrementCommentCount(postId);
     }
@@ -72,22 +73,23 @@ public class CommentServiceImpl implements CommentService {
         return commentMapper.findByPostId(postId);
     }
 
+    @LogAnno("删除评论")
     @Override
-    public void delete(Long commentId, Long userId) {
+    public void delete(Long commentId, Long userId, Integer status) {
         // 校验评论存在性及删除权限
-        if (commentId == null || userId == null) {
-            throw new BusinessException("评论ID或用户ID不能为空");
+        if (commentId == null) {
+            throw new BusinessException("评论ID不能为空");
         }
 
         Comment comment = commentMapper.findById(commentId);
         if (comment == null) {
             throw new BusinessException("评论不存在");
         }
-        if (!comment.getUserId().equals(userId)) {
+        // 非管理员只能删除自己的评论
+        if (status != 99 && !comment.getUserId().equals(userId)) {
             throw new BusinessException("无权限删除");
         }
 
-        log.info("删除评论：评论ID={}, 用户ID={}", commentId, userId);
         commentMapper.deleteById(commentId);
         postMapper.decrementCommentCount(comment.getPostId());
     }

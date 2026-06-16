@@ -22,10 +22,11 @@ public interface CommentService {
     List<Comment> listByPost(Long postId);
 
     /**
-     * 删除评论（仅允许删除自己的评论），逻辑删除
+     * 删除评论（仅允许删除自己的评论或管理员删除），逻辑删除
      *
      * @param commentId 评论ID
      * @param userId    当前用户ID
+     * @param status    当前用户状态（99=管理员，可删除任意评论）
      */
-    void delete(Long commentId, Long userId);
+    void delete(Long commentId, Long userId, Integer status);
 }

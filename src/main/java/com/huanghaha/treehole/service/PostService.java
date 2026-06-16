@@ -32,10 +32,11 @@ public interface PostService {
     Map<String, Object> listByPage(Integer page, Integer size);
 
     /**
-     * 删除帖子（仅允许删除自己的帖子），逻辑删除
+     * 删除帖子（仅允许删除自己的帖子或管理员删除），逻辑删除
      *
      * @param postId 帖子ID
      * @param userId 当前用户ID
+     * @param status 当前用户状态（99=管理员，可删除任意帖子）
      */
-    void delete(Long postId, Long userId);
+    void delete(Long postId, Long userId, Integer status);
 }

@@ -102,11 +102,12 @@ html {
 
 body {
   font-family:
-    "Inter",
-    "PingFang SC",
-    "Microsoft YaHei",
     -apple-system,
     BlinkMacSystemFont,
+    "PingFang SC",
+    "Microsoft YaHei",
+    "Segoe UI",
+    Roboto,
     sans-serif;
   background: linear-gradient(135deg, #1e3c2f 0%, #2a5a3a 40%, #3b6b4a 100%);
   background-attachment: fixed;

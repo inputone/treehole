@@ -67,7 +67,7 @@ public class PostServiceTest {
         List<Post> posts = postService.listAll();
         Long postId = posts.get(0).getId();
 
-        postService.delete(postId, user.getId());
+        postService.delete(postId, user.getId(), 99);
 
         Post deleted = null;
         for (Post p : postService.listAll()) {

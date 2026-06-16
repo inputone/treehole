@@ -2,6 +2,7 @@ package com.huanghaha.treehole.service.impl;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.huanghaha.treehole.annotation.LogAnno;
 import com.huanghaha.treehole.enums.AiPrompt;
 import com.huanghaha.treehole.entity.AiReply;
 import com.huanghaha.treehole.entity.Post;
@@ -57,6 +58,7 @@ public class AiServiceImpl implements AiService {
      * 生成 AI 回复
      * 流程：查询帖子 → 分析情绪匹配提示词 → 调用 AI API → 保存回复
      */
+    @LogAnno("生成AI回复")
     @Override
     public AiReply generateReply(Long postId) {
         Post post = postMapper.findById(postId);

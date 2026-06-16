@@ -61,7 +61,7 @@ public class PostController {
     @DeleteMapping("/delete")
     public Result<String> delete(@RequestParam Long id, HttpSession session) {
         User user = (User) session.getAttribute("loginUser");
-        postService.delete(id, user.getId());
+        postService.delete(id, user.getId(), user.getStatus());
         return Result.success("删除成功");
     }
 

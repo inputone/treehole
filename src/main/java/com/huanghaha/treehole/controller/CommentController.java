@@ -45,7 +45,7 @@ public class CommentController {
     @DeleteMapping("/{id}")
     public Result<String> delete(@PathVariable Long id, HttpSession session) {
         User user = (User) session.getAttribute("loginUser");
-        commentService.delete(id, user.getId());
+        commentService.delete(id, user.getId(), user.getStatus());
         return Result.success("删除成功");
     }
 }

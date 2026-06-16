@@ -1,5 +1,6 @@
 package com.huanghaha.treehole.service.impl;
 
+import com.huanghaha.treehole.annotation.LogAnno;
 import com.huanghaha.treehole.entity.Post;
 import com.huanghaha.treehole.common.BusinessException;
 import com.huanghaha.treehole.mapper.PostLikeMapper;
@@ -30,6 +31,7 @@ public class LikeServiceImpl implements LikeService {
      * 切换点赞状态
      * 流程：检查是否已点赞 → toggle → 更新帖子点赞计数（+1 或 -1）
      */
+    @LogAnno("切换点赞")
     @Override
     @Transactional
     public void toggleLike(Long userId, Long postId) {
@@ -48,10 +50,8 @@ public class LikeServiceImpl implements LikeService {
 
         if (wasLiked) {
             postMapper.decrementLikeCount(postId);
-            log.info("取消点赞：用户ID={}, 帖子ID={}", userId, postId);
         } else {
             postMapper.incrementLikeCount(postId);
-            log.info("点赞：用户ID={}, 帖子ID={}", userId, postId);
         }
     }
 

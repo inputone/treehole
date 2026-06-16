@@ -1,5 +1,6 @@
 package com.huanghaha.treehole.service.impl;
 
+import com.huanghaha.treehole.annotation.LogAnno;
 import com.huanghaha.treehole.util.ForbiddenWordUtil;
 import com.huanghaha.treehole.entity.User;
 import com.huanghaha.treehole.common.BusinessException;
@@ -30,6 +31,7 @@ public class UserServiceImpl implements UserService {
     @Resource
     private PasswordEncoder passwordEncoder;
 
+    @LogAnno("用户注册")
     @Override
     public void register(String username, String password) {
         // 敏感词检查
@@ -48,10 +50,10 @@ public class UserServiceImpl implements UserService {
         user.setIsDeleted(0);
         user.setCreateTime(LocalDateTime.now());
 
-        log.info("用户注册：用户名={}", username);
         userMapper.insert(user);
     }
 
+    @LogAnno("用户登录")
     @Override
     public User login(String username, String password) {
         // 依次校验：用户存在 → 密码正确 → 账号非待审核 → 账号非封禁
@@ -71,7 +73,6 @@ public class UserServiceImpl implements UserService {
             throw new BusinessException("账号已封禁");
         }
 
-        log.info("用户登录：用户名={}", username);
         return user;
     }
 }
